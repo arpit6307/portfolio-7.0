@@ -1,0 +1,493 @@
+/* src/styles/custom.scss - SLEEK FUTURE DARK THEME (FINAL COMPLETE VERSION) */
+
+@use "sass:color";
+
+// 1. Primary Colors and Variables (Sleek Dark Theme)
+$dark-primary: #121212; // Main background for the whole site
+$dark-secondary: #1E1E1E; // Card backgrounds, Offcanvas, and secondary elements
+$dark-tertiary: #2a2a40; // Deeper shade for core components (Skill Core, Dashboard Sidebar)
+$accent-cyan: #00bcd4; // Bright Cyan/Blue for accent and neon effects
+$text-light: #F0F0F0; // Bright text
+$shadow-light: 0 4px 12px rgba(0, 0, 0, 0.2);
+$shadow-dark: 0 8px 25px rgba(0, 0, 0, 0.5);
+
+// 0. Base Layout Styling
+html, body, #root, .app-container {
+    height: 100%;
+    min-height: 100vh; 
+    width: 100%;
+    background-color: $dark-primary; 
+    color: $text-light;
+    scroll-behavior: smooth; 
+}
+
+.content-wrap {
+    min-height: calc(100vh - 120px); 
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+// Global Text Highlights and Fonts
+.text-highlight {
+    color: $accent-cyan;
+    font-weight: 700;
+}
+
+.code-font {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+
+/* -------------------- 2. HEADER AND NAVIGATION -------------------- */
+
+// Unique Header Styling (Transparent and Fixed)
+.custom-header {
+    background-color: transparent !important; 
+    box-shadow: none;
+    position: fixed !important;
+    top: 0;
+    width: 100%;
+    z-index: 1030;
+    padding: 1rem 0;
+}
+
+.brand-name { font-weight: 700; font-size: 1.6rem; color: $text-light; }
+.brand-logo { color: $accent-cyan; font-weight: 900; font-size: 1.6rem; }
+
+// Menu Toggle Button (Hamburger)
+.menu-toggle-btn {
+    border: 1px solid $accent-cyan !important;
+    color: $accent-cyan !important;
+    padding: 0.4rem 0.6rem;
+    
+    &:hover {
+        background-color: $accent-cyan !important;
+        color: $dark-primary !important;
+    }
+}
+
+// UNIQUE MOBILE SLIDER MENU STYLING (Offcanvas)
+.data-stream-slider {
+    width: 85vw; 
+    max-width: 350px;
+    background-color: $dark-secondary !important;
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.7);
+    
+    .link-progress-bar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 3px;
+        width: 100%;
+        background: rgba(0, 188, 212, 0.2); 
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0;
+            background: $accent-cyan;
+            animation: streamProgress 3s linear infinite;
+        }
+    }
+}
+
+@keyframes streamProgress {
+    0% { width: 0; }
+    50% { width: 100%; opacity: 1; }
+    100% { width: 0; transform: translateX(100%); opacity: 0.5; }
+}
+
+
+/* -------------------- 3. ABOUT SECTION (NODE THEME) -------------------- */
+
+#about {
+    background: $dark-primary; 
+    padding-top: 150px; 
+    padding-bottom: 100px;
+    position: relative;
+    overflow: hidden; 
+}
+
+.profile-node {
+    z-index: 10;
+    
+    .profile-image-circle {
+        border-radius: 50%; 
+        border: 4px solid $accent-cyan; 
+        box-shadow: 0 0 15px rgba(0, 200, 255, 0.6), 0 0 5px $accent-cyan; 
+        transition: transform 0.3s ease;
+        object-fit: cover;
+    }
+}
+
+.intro-text-block {
+    background-color: $dark-secondary;
+    padding: 30px;
+    border-left: 5px solid $accent-cyan;
+    border-radius: 4px;
+    position: relative;
+}
+
+// Animated Floating Skills Nodes (Desktop Only)
+.floating-skill-node {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: rgba(0, 188, 212, 0.1); 
+    border: 1px solid $accent-cyan;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.8;
+    box-shadow: 0 0 10px rgba(0, 200, 255, 0.3);
+    z-index: 1;
+    animation: floatNode 15s ease-in-out infinite; 
+    
+    @media (max-width: 992px) { display: none !important; }
+}
+
+@keyframes floatNode {
+    0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    30% { transform: translate(50px, -40px) rotate(10deg) scale(1.1); }
+    60% { transform: translate(-30px, 60px) rotate(-10deg) scale(0.9); }
+}
+
+
+/* -------------------- 4. SKILLS SECTION (KNOWLEDGE CORE) -------------------- */
+
+#skills {
+    background-color: $dark-primary; 
+    position: relative;
+    padding: 100px 0;
+}
+
+.skill-tile {
+    height: 100%;
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+    
+    // Bottom Progress Line Effect (Unique Line)
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(to right, $accent-cyan, rgba(0, 188, 212, 0));
+        transform: translateX(-100%);
+        transition: transform 0.5s ease;
+    }
+
+    &:hover::after {
+        transform: translateX(0);
+    }
+    
+    .skill-level-icon {
+        font-size: 2.2rem;
+        color: $accent-cyan;
+    }
+}
+
+// Style for high-level expertise (90%+)
+.skill-core {
+    background-color: $dark-tertiary; 
+    border: 1px solid $accent-cyan;
+    box-shadow: 0 0 15px rgba(0, 200, 255, 0.5);
+}
+
+// Style for supporting skills (below 90%)
+.skill-support {
+    background-color: $dark-secondary;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+
+/* -------------------- 5. PROJECTS SECTION (ARCHIVE VIEW) -------------------- */
+
+#projects {
+    background-color: $dark-primary; 
+    padding: 100px 0;
+}
+
+.project-card-archive {
+    background-color: $dark-secondary;
+    border: 1px solid rgba(0, 255, 255, 0.1); 
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    padding: 0;
+    
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 18px rgba(0, 188, 212, 0.5); 
+        border-color: $accent-cyan;
+    }
+}
+
+.project-thumbnail-wrapper {
+    height: 100%;
+    
+    .project-thumbnail {
+        object-fit: cover;
+        height: 100%;
+        width: 100%;
+        border-radius: 0 10px 10px 0;
+        
+        @media (max-width: 768px) {
+            border-radius: 10px 10px 0 0;
+            height: 250px;
+        }
+    }
+}
+
+.project-content-wrapper {
+    padding: 20px;
+}
+
+.terminal-output {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    
+    .command-prompt {
+        color: $accent-cyan;
+        font-weight: 700;
+        margin-right: 5px;
+    }
+    .project-description-line {
+        color: rgba(255, 255, 255, 0.5);
+    }
+}
+
+
+/* -------------------- 6. CONTACT SECTION (PROTOCOL INITIATOR) -------------------- */
+
+#contact {
+    background-color: $dark-primary; 
+    padding: 100px 0;
+}
+
+.contact-protocol-card {
+    background-color: $dark-secondary;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+}
+
+// Custom style for input fields to look like command input
+.form-control-command {
+    background-color: $dark-primary !important; 
+    color: $text-light !important;
+    border: 1px solid rgba(0, 255, 255, 0.3) !important;
+    border-radius: 4px;
+    font-family: 'Consolas', monospace;
+    
+    &:focus {
+        border-color: $accent-cyan !important;
+        box-shadow: 0 0 5px $accent-cyan !important;
+    }
+}
+
+.metadata-block {
+    background-color: $dark-tertiary; 
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 3px solid $accent-cyan;
+}
+
+.social-icon-link {
+    color: $text-light;
+    
+    &:hover {
+        color: $accent-cyan;
+    }
+}
+
+
+/* -------------------- 7. FOOTER SECTION (SYSTEM SHUTDOWN LOG) -------------------- */
+
+footer {
+    background-color: #0b0b0b !important;
+    border-top: 3px solid $accent-cyan; 
+    color: rgba(255, 255, 255, 0.6) !important;
+    padding: 40px 0 20px 0; 
+    
+    .footer-logo {
+        color: $text-light;
+        font-size: 1.5rem;
+        font-weight: 700;
+        
+        .accent-char {
+            color: $accent-cyan;
+        }
+    }
+    
+    .footer-link, .dev-credit {
+        font-size: 0.9rem;
+        font-family: 'Consolas', monospace; 
+        color: rgba(255, 255, 255, 0.5);
+        
+        &:hover {
+            color: $accent-cyan;
+            text-decoration: none;
+        }
+    }
+    
+    .social-icon-footer {
+        font-size: 1.5rem;
+        margin: 0 10px;
+    }
+}
+
+
+/* -------------------- 8. ADMIN DASHBOARD (NODE COMMAND CENTER) -------------------- */
+
+.node-command-center {
+    min-height: 100vh;
+    background-color: $dark-primary !important; 
+    display: flex;
+    flex-direction: column;
+}
+
+.command-header, .command-footer {
+    background-color: $dark-secondary;
+    border-bottom: 2px solid $accent-cyan;
+    color: $text-light;
+    flex-shrink: 0;
+    z-index: 100;
+    .btn-logout {
+        background-color: #A00000 !important;
+        border-color: #FF4444 !important;
+    }
+}
+
+.command-footer {
+    border-top: 2px solid $accent-cyan;
+    border-bottom: none;
+}
+
+.main-dashboard-row {
+    flex-grow: 1;
+    overflow-y: hidden;
+}
+
+.sidebar-menu {
+    background-color: $dark-tertiary; 
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    color: $text-light;
+    overflow-y: auto;
+    
+    .module-nav {
+        .module-link {
+            color: rgba(255, 255, 255, 0.7);
+            border-radius: 4px;
+            margin-bottom: 8px;
+            
+            &:hover {
+                background-color: rgba(0, 188, 212, 0.1);
+                color: $accent-cyan;
+            }
+
+            &.active {
+                background-color: $accent-cyan !important;
+                color: $dark-primary !important;
+                font-weight: 700;
+                box-shadow: 0 0 10px rgba(0, 188, 212, 0.5);
+            }
+        }
+    }
+}
+
+.module-content {
+    background-color: $dark-primary;
+    overflow-y: auto;
+    
+    .module-card {
+        background-color: $dark-secondary !important;
+        min-height: 100%;
+    }
+    
+    .card {
+        background-color: $dark-secondary !important;
+        border: none;
+        box-shadow: none;
+    }
+    
+    // Admin Login specific inputs
+    .input-group-text {
+        background-color: $dark-primary !important;
+        border-color: rgba(0, 255, 255, 0.3) !important;
+        color: $accent-cyan !important;
+    }
+}
+
+
+/* -------------------- 9. CUSTOM UI COMPONENTS -------------------- */
+
+// Scroll Optimizer Button
+.scroll-optimizer-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
+    background-color: $dark-tertiary !important;
+    border: 1px solid $accent-cyan !important;
+    color: $accent-cyan !important;
+    padding: 10px 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 188, 212, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s, visibility 0.5s, transform 0.3s;
+    
+    &.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    &:hover {
+        transform: scale(1.05);
+        background-color: rgba(0, 188, 212, 0.1) !important;
+    }
+}
+
+// Primary Button (Cyan Accent)
+.btn-primary {
+    background-color: $accent-cyan;
+    border-color: $accent-cyan;
+    color: $dark-primary !important;
+    font-weight: 600;
+    
+    &:hover {
+        background-color: color.adjust($accent-cyan, $lightness: -10%);
+        border-color: color.adjust($accent-cyan, $lightness: -10%);
+        transform: translateY(-2px);
+    }
+}
+
+// Card Styling (General)
+.card {
+    background-color: $dark-secondary;
+    color: $text-light;
+    border: 1px solid rgba(0, 255, 255, 0.1); 
+    box-shadow: $shadow-light;
+
+    &:hover {
+        box-shadow: $shadow-dark;
+    }
+    
+    .card-title {
+        color: $accent-cyan;
+    }
+}
